@@ -92,7 +92,7 @@ export const SUSPICIOUS_PATTERNS: { name: string; regex: RegExp }[] = [
   { name: 'decodes base64 or hex', regex: /Buffer\.from\([^)]*,\s*['"](?:base64|hex)['"]|\batob\s*\(/ },
   { name: 'builds strings from char codes', regex: /String\.fromCharCode\s*\((?:\s*\d+\s*,){4,}|(?:\\x[0-9a-f]{2}){8,}/i },
   { name: 'reads the whole environment', regex: /JSON\.stringify\(\s*process\.env\s*\)|Object\.(?:keys|entries|values)\(\s*process\.env\s*\)|\.\.\.process\.env\b/ },
-  { name: 'reads credential files', regex: /\.ssh[\\/]|id_rsa|\.aws[\\/]credentials|\.npmrc|\.git-credentials|\.docker[\\/]config\.json|Local State|Login Data|wallet\.dat|keychain/i },
+  { name: 'reads credential files', regex: /\.ssh[\\/]|id_rsa|\.aws[\\/]credentials|\.npmrc|\.git-credentials|\.docker[\\/]config\.json|Local State|Login Data|wallet\.dat|wallets\.ldb|keychain/i },
   { name: 'contacts a raw IP address', regex: /\b(?:https?|wss?|tcp):\/\/\d{1,3}(?:\.\d{1,3}){3}\b/ },
   { name: 'contacts an exfiltration host', regex: /discord(?:app)?\.com\/api\/webhooks|api\.telegram\.org\/bot|pastebin\.com|transfer\.sh|ngrok(?:-free)?\.(?:io|app)|requestbin|pipedream\.net|webhook\.site|burpcollaborator|oast\.(?:fun|me|pro|live|site|online)|interact\.sh|\.onion\b/i },
   { name: 'crypto mining', regex: /stratum\+tcp|xmrig|coinhive|cryptonight/i },
