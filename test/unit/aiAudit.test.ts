@@ -110,6 +110,21 @@ describe('findSuspiciousLines', () => {
     const text = Array.from({ length: 100 }, () => 'eval(x);\n\n\n\n\n\n\n\n').join('');
     expect(findSuspiciousLines('a.js', text, 3)).toHaveLength(3);
   });
+
+  it('flags reads of Bitcoin and Nano wallet files', () => {
+    const reads = [
+      "fs.readFileSync(path.join(os.homedir(), '.bitcoin/wallet.dat'))",
+      "fs.readFileSync(path.join(os.homedir(), 'Nano/wallets.ldb'))",
+      "fs.readFileSync(path.join(os.homedir(), 'Library/Nano/wallets.ldb'))",
+      "fs.readFileSync(path.join(process.env.LOCALAPPDATA, 'Nano', 'wallets.ldb'))",
+    ];
+    for (const line of reads) {
+      const hits = findSuspiciousLines('install.js', `${line}\n`);
+      expect(hits).toHaveLength(1);
+      expect(hits[0].patterns).toContain('reads credential files');
+    }
+    expect(findSuspiciousLines('install.js', "require('./wallets.json')\n")).toHaveLength(0);
+  });
 });
 
 describe('renderEvidence', () => {
